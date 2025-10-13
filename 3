@@ -1,0 +1,61 @@
+VAPT Lab 4 – External Penetration Testing
+Objective: Discover public IPs, map external network paths, collect domain/registry information, and
+check IPv6 exposure.
+Lab Steps
+Step 1 – Evaluate External Infrastructure
+● Run WHOIS lookup:
+● whois example.com
+Note registrar and nameservers.
+● Check DNS records:
+● dig A example.com
+● dig AAAA example.com
+● dig MX example.com
+● dig TXT example.com
+Record IPv4, IPv6, Mail servers, TXT entries.
+Step 2 – Map Topology & Identify IPs
+● Resolve domain:
+● nslookup www.example.com
+● Run traceroute (IPv4 and IPv6 if available):
+● traceroute example.com
+● traceroute -6 example.com
+● Quick scan of open ports:
+● nmap -Pn --top-ports 20 -sV example.com
+Step 3 – Lookup Domain Registry
+● Reverse DNS:
+● dig -x <IP>
+● Check NS records:
+● dig NS example.com
+
+Step 4 – Examine IPv6
+● Confirm IPv6 presence:
+● dig AAAA example.com
+● If present, test connectivity & scan:
+● ping6 <IPv6>
+● nmap -6 -Pn --top-ports 10 <IPv6>
+Student Checklist ✅
+● WHOIS output saved (registrar, nameservers)
+● DNS records noted (A, AAAA, MX, TXT)
+● Domain resolved to IP (IPv4/IPv6)
+● Traceroute outputs (IPv4 & IPv6 if present)
+● Nmap scan results (top ports)
+● Reverse DNS check result
+● IPv6 connectivity/scan (if applicable)
+Required Output Format (Simple)
+Submit a short report with the following tables filled in:
+1. Domain & Registry Info
+Domain Registrar Nameservers Notes
+example.com XYZ Corp ns1…, ns2… WHOIS info
+2. IPs & Topology
+Domain IPv4 Address IPv6 Address Traceroute Observations
+www.example.com 203.0.113.5 2001:db8::5 10 hops, ISP edge at hop 8
+3. Open Ports & Services
+IP Address Port Service Version
+203.0.113.5 80 HTTP nginx 1.18
+2001:db8::5 443 HTTPS Apache 2.4
+4. IPv6 Check
+IPv6 Enabled? (Y/N) IPv6 Reachable? (Y/N) Open Ports (if any)
+Yes Yes 443 (HTTPS)
+5. Findings & Recommendations (3–4 bullets)
+● Example: Missing DMARC record → risk of spoofed emails.
+● Example: IPv6 enabled with HTTPS open, ensure firewall parity.
+● Example: Web server exposes version banner → update software.
