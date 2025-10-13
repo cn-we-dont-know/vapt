@@ -1,0 +1,105 @@
+VAPT - Lab Record 2 
+Experiment: Vulnerability Scanning using 
+OpenVAS
+Aim
+To perform vulnerability scanning on a networked system using OpenVAS in order 
+to identify potential security weaknesses that could be exploited by attackers.
+Apparatus / Requirements
+• A system with Kali Linux / Ubuntu (with internet access).
+• OpenVAS (Greenbone Vulnerability Manager – GVM) installed.
+• Target system (local VM or network host).
+• Browser (Firefox/Chrome).
+• User with sudo privileges.
+Theory
+Vulnerability Assessment and Penetration Testing (VAPT) is a process of 
+systematically identifying and evaluating security weaknesses in computer 
+systems, networks, and applications.
+OpenVAS (Open Vulnerability Assessment System) is an open-source vulnerability 
+scanner that provides:
+• A database of known vulnerabilities.
+• Automated scanning of systems and services.
+• Categorization of vulnerabilities by severity.
+• Reports with suggested remediation steps.
+It works by scanning the target host for open ports and services, comparing 
+results against known vulnerabilities, and producing a report with severity ratings.
+Procedure
+Step 1: Install OpenVAS
+1. Update repositories:
+sudo apt update && sudo apt upgrade -y
+2. Install OpenVAS:
+sudo apt install openvas -y
+3. Run setup:
+sudo gvm-setup
+a. Note the admin password displayed at the end.
+Step 2: Start OpenVAS Services
+1. Start GVM:
+sudo gvm-start
+2. Verify status:
+gvm-check-setup
+Step 3: Access Web Interface
+1. Open browser → go to:
+https://127.0.0.1:9392
+2. Login with:
+a. Username: admin
+b. Host: Target IP (e.g., 192.168.1.100).
+c. Port list: All TCP and Nmap 5k.
+3. Save the target.
+Step 5: Create Task
+1. Go to Scans → Tasks → New Task.
+2. Configure:
+a. Name: Test Scan
+b. Target: Test Target
+c. Scan Config: Full and Fast.
+3. Save the task.
+Step 6: Run the Scan
+1. Select the created task.
+2. Click Start.
+3. Wait until scan status changes to “Done”.
+Step 7: Analyze Results
+1. Open the generated report.
+2. Observe:
+a. Number of vulnerabilities.
+b. Severity levels (High/Medium/Low).
+c. Suggested remediation steps.
+Sample Output (Expected Result in Table Format)
+# Vulnerability Name Seve
+rity Description Suggested Remediation
+1
+OpenSSH Outdated 
+Version High Outdated service may allow 
+remote exploit
+Update OpenSSH to latest 
+version
+2
+Apache Version 
+Disclosure
+Medi
+um
+Server leaks version information Hide version in server 
+config
+3
+ICMP Timestamp 
+Response
+Low
+System time information 
+disclosed
+Disable ICMP timestamp 
+responses
+Result
+Vulnerability scanning was successfully carried out using OpenVAS. The scan 
+identified multiple vulnerabilities of varying severity (High, Medium, Low). The 
+results were documented in tabular form with their descriptions and suggested 
+fixes.
+Precautions
+• Ensure internet connectivity for updating vulnerability feeds.
+• Only scan authorized lab or local systems.
+• Record admin password securely.
+• Interpret scan results carefully to avoid false positives.
+Viva Questions
+1. What is the difference between Vulnerability Assessment and Penetration 
+Testing?
+2. What is the role of OpenVAS in security testing?
+3. What are the common severity levels of vulnerabilities?
+4. Why is it important to regularly update vulnerability feeds?
+5. Give examples of common low, medium, and high severity vulnerabilities.
+6. What steps should be taken after identifying a vulnerability?
