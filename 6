@@ -1,0 +1,51 @@
+VAPT Lab 6 – Vulnerability Scanning with Nessus
+Objective: Use Nessus to perform a comprehensive vulnerability scan, identify system weaknesses,
+and recommend remediation steps.
+Lab Steps
+Step 1 – Launch Nessus & Configure Scan
+1. Open Nessus in browser:
+2. https://localhost:8834
+3. Log in with Nessus credentials.
+4. Create a new scan → choose Basic Network Scan.
+5. Enter target IP/domain (e.g., 192.168.1.10).
+6. Save and Launch Scan.
+Step 2 – Monitor Scan Progress
+● Observe scanning phases: discovery, enumeration, vulnerability checks.
+● Wait until status shows Completed.
+Step 3 – Review Scan Results
+● Open the completed scan → view results by severity:
+o Critical
+o High
+o Medium
+o Low / Info
+● Note a few sample vulnerabilities for each severity.
+Step 4 – Export & Analyze
+● Export scan report (HTML/PDF).
+● Identify:
+o Open ports & services.
+o Key vulnerabilities (with CVE IDs).
+o Risk ratings.
+Step 5 – Write Recommendations
+● Suggest 3–4 remediation steps such as patching, disabling unused services, updating
+software, applying firewall rules.
+Student Checklist
+● Created & launched Nessus scan successfully
+● Recorded open ports & services
+● Noted vulnerabilities with severity levels
+● Identified CVE IDs for at least 2 findings
+● Wrote remediation recommendations
+Required Output Format (Simple)
+1. Scan Summary
+Target IP/Domain Open Ports Services Detected Scan Status
+192.168.1.10 22, 80, 443 SSH, Apache, HTTPS Completed
+2. Vulnerabilities by Severity
+Severity Vulnerability Example CVE ID Affected Service
+Critical OpenSSL Heartbleed CVE-2014-0160 HTTPS (443)
+High Apache outdated CVE-2019-0211 HTTP (80)
+Medium SSL Weak Cipher CVE-2016-2183 HTTPS (443)
+Low DNS Version Disclosure N/A DNS (53)
+3. Recommendations
+● Apply latest patches for Apache and OpenSSL.
+● Disable weak SSL/TLS ciphers.
+● Restrict SSH access to internal IPs only.
+● Regularly schedule Nessus scans to track vulnerabilities.
