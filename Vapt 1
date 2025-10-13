@@ -1,0 +1,60 @@
+Step 2: Capturing Live Traffic (10–30 Minutes)
+1. Launch Wireshark
+2. Select your active network interface (e.g., eth0, wlan0)
+3. Start capturing
+4. While capturing, generate network traffic:
+a. Visit websites such as openai.com, example.com
+b. Use ping:
+ping 8.8.8.8
+c. Open applications that use the internet
+5. Let the capture run for at least 5–10 minutes
+6. Click the stop button in Wireshark to end the capture
+Step 3: Packet Analysis (30–60 Minutes)
+Filters to Use:
+• HTTP traffic: http
+• DNS traffic: dns
+• TCP traffic: tcp
+• ICMP (ping): icmp
+• Specific IP: ip.addr == your_ip
+Areas to Explore:
+• Protocol Hierarchy: Go to Statistics > Protocol Hierarchy
+• Endpoints: Statistics > Endpoints
+• Conversations: Statistics > Conversations
+
+• Packet Details: Look for red-flagged or malformed packets
+Identify:
+• Most frequent protocols and connections
+• External IP addresses and their domains
+• Any unexpected ports or IPs
+• Patterns that could indicate scanning or suspicious activity
+Step 4: Create Report (60–80 Minutes)
+Suggested Report Template:
+Network Traffic Monitoring Report
+Name:
+Date:
+Host IP Address:
+1. Capture Summary
+• Total packets captured:
+• Capture duration:
+• Interface used:
+2. Protocol Breakdown
+Protocol Number of Packets Percentage
+TCP
+UDP
+HTTP
+DNS
+ICMP
+3. Top IPs / Hosts Contacted
+IP Address Hostname Packets Location (if known)
+4. Anomalies or Unusual Observations
+• High frequency of TCP retransmissions
+• Unexpected IPs or geographic locations
+• Connections to uncommon ports
+5. Screenshots and Evidence
+• Protocol Hierarchy screenshot
+• Endpoints screenshot
+• Example packet data
+6. Conclusion
+• Normal or abnormal traffic behavior
+• Any potential security risks identified
+• Recommendations
