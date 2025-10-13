@@ -1,0 +1,53 @@
+VAPT Lab 5 – Different Types of Vulnerability Scanning
+Objective: Explore and compare vulnerability scanning techniques and tools to identify and prioritize 
+security risks.
+Lab Steps
+Step 1 – Network Scanning (Host & Port Discovery)
+• Identify live hosts and open ports:
+• nmap -sP 192.168.1.0/24 # Ping sweep
+• nmap -sV --top-ports 20 <IP> # Service/version detection
+• Record: live IPs, open ports, service versions.
+Step 2 – Vulnerability Scanning with Nmap Scripts (Basic)
+• Run common vulnerability checks:
+• nmap --script vuln <IP>
+• Record: detected vulnerabilities (short notes).
+Step 3 – Web Application Vulnerability Scan
+• Use Nikto to scan web server:
+• nikto -h http://<target-IP>
+• Record: findings such as outdated software, directory listing, missing headers.
+Step 4 – Authenticated vs. Unauthenticated Scan (Concept Demo)
+• Unauthenticated: Run scans without login (Nikto/Nmap).
+• Authenticated (optional demo): Show how login credentials in a scanner (e.g., 
+Nessus/OpenVAS if available) reveal deeper issues.
+• Record: difference in results (e.g., unauthenticated = surface only, authenticated = deeper 
+system issues).
+Step 5 – Compare Tools & Summarize
+• Compare Nmap, Nikto, and a vulnerability scanner (if available: Nessus/OpenVAS).
+• Note effectiveness, ease of use, and risk coverage.
+Student Checklist :
+• Nmap host discovery and service scan results saved
+• Nmap vulnerability script output noted
+• Nikto web scan results captured
+• Authenticated vs unauthenticated scanning difference explained (short)
+• Comparison table of tools filled
+Required Output Format (Simple)
+1. Host & Service Discovery
+IP Address Open Ports Services (Version)
+192.168.1.10 22, 80 SSH OpenSSH 7.4, Apache 2.4
+2. Vulnerabilities Detected
+Tool IP Address Vulnerability Found Severity (Low/Med/High)
+Nmap 192.168.1.10 SSL POODLE detected Medium
+Nikto 192.168.1.10 Apache outdated High
+3. Authenticated vs. Unauthenticated
+Method Findings Depth of Scan
+Unauthenticated Surface-level issues only Shallow
+Authenticated Detailed OS/software risks Deep
+4. Tool Comparison
+Tool Strengths Limitations Best Use Case
+Nmap Fast, versatile Limited vuln detection Network discovery
+Nikto Good for web checks Many false positives Web servers
+Nessus/OpenVAS Comprehensive Slower, resource-heavy Full vulnerability assessment
+5. Findings & Recommendations (3–4 bullets)
+• Example: Web server outdated → patch Apache to latest version.
+• Example: Unauthenticated scans miss deeper issues → use authenticated scans for accuracy.
+• Example: Use tool combinations (Nmap + Nikto + Nessus) for better coverage.
